@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>RefactorBot</title>
+
+    <!-- Link style CSS file -->
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+  <h1>RefactorBot</h1>
+
+  <!-- Two-column layout for input and output -->
+  <div class="grid">
+    <div class="panel">
+      <h2>Original Code</h2>
+      <!-- User input area -->
+      <textarea id="codeInput" placeholder="Paste your code here..."></textarea>
+    </div>
+
+    <div class="panel">
+      <h2>Refactored Code</h2>
+      <!-- Display refactored result -->
+      <pre id="output"></pre>
+    </div>
+  </div>
+
+   <!-- Button to trigger refactor request -->
+  <button id="refactorBtn">Refactor</button>
+
+  <script>
+    // Get page elements
+    const codeInput = document.getElementById("codeInput");
+    const output = document.getElementById("output");
+    const btn = document.getElementById("refactorBtn");
+
+    // Send code to backend when button is clicked
+    btn.addEventListener("click", async () => {
+      try {
+        const code = codeInput.value || "";
+
+        // POST request to FastAPI backend
+        const res = await fetch("/refactor", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ code })
+        });
+        
+        // Handle backend errors
+        if (!res.ok) {
+          const text = await res.text();
+          output.textContent = `Backend error ${res.status}:\n\n${text}`;
+          return;
+        }
+
+        // Display refactored response
+        const data = await res.json();
+        output.textContent = data.refactored_code;
+      } 
+      
+      // Handle network errors
+      catch (err) {
+        output.textContent = "Fetch failed:\n\n" + err;
+      }
+    });
+  </script>
+</body>
+</html>

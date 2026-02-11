@@ -1,0 +1,34 @@
+
+/* Create two-column layout */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+/* Panel styling */
+.panel {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+/* Input text area styling */
+#codeInput {
+    width: 100%;
+    height: 320px;
+    overflow: auto;
+    resize: none;
+    font-family: monospace;
+    white-space: pre;
+}
+
+    /* Output display styling */
+#output {
+    width: 100%;
+    height: 320px;
+    overflow: auto;
+    font-family: monospace;
+    white-space: pre;
+    margin: 0;
+}
